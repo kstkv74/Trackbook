@@ -1,0 +1,60 @@
+name: Android build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/android.yml'
+      - 'DJ-Trackbook-Murglar-Plugin-0.1-source.zip'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract source archive
+        run: |
+          unzip -q DJ-Trackbook-Murglar-Plugin-0.1-source.zip -d source
+          find source -maxdepth 5 -type f -print
+          echo '--- settings.gradle.kts ---'
+          cat source/DJ-Trackbook-Murglar-Plugin/settings.gradle.kts
+          echo '--- root build.gradle.kts ---'
+          cat source/DJ-Trackbook-Murglar-Plugin/build.gradle.kts
+          echo '--- core build.gradle.kts ---'
+          cat source/DJ-Trackbook-Murglar-Plugin/dj-tags-core/build.gradle.kts
+          echo '--- android build.gradle.kts ---'
+          cat source/DJ-Trackbook-Murglar-Plugin/dj-tags-android/build.gradle.kts
+          echo '--- README ---'
+          cat source/DJ-Trackbook-Murglar-Plugin/README_RU.md
+          echo '--- project status ---'
+          cat source/DJ-Trackbook-Murglar-Plugin/PROJECT_STATUS.txt
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Android plugin
+        working-directory: source/DJ-Trackbook-Murglar-Plugin
+        run: gradle --no-daemon assemble
+
+      - name: Upload APK and build outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dj-trackbook-build
+          path: |
+            source/DJ-Trackbook-Murglar-Plugin/**/build/outputs/**/*.apk
+            source/DJ-Trackbook-Murglar-Plugin/**/build/reports/**
+          if-no-files-found: warn
