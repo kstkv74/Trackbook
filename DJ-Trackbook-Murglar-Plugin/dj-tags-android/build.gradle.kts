@@ -1,5 +1,5 @@
 plugins {
-    id("murglar-gradle-plugin-android") version "9.0"
+    id("murglar-gradle-plugin-android") version "7.1"
 }
 
 murglarAndroidPlugin {
