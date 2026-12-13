@@ -1,5 +1,6 @@
 pluginManagement {
     repositories {
+        maven { url = java.net.URI.create("https://maven-central.storage-download.googleapis.com/maven2/") }
         gradlePluginPortal()
         google()
         maven { url = java.net.URI.create("https://jitpack.io") }
@@ -18,6 +19,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        maven { url = java.net.URI.create("https://maven-central.storage-download.googleapis.com/maven2/") }
         google()
         mavenCentral()
         maven { url = java.net.URI.create("https://jitpack.io") }
