@@ -3,7 +3,7 @@ plugins {
 }
 
 murglarAndroidPlugin {
-    id = "dj-trackbook"
+    id = "djtrackbook"
     name = "DJ Trackbook"
     version = 1
     type = PluginType.TAGS_PROVIDER
