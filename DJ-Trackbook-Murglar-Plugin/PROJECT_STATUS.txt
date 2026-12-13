@@ -1,0 +1,3 @@
+STATUS: SOURCE PROJECT ADDED — BUILD PENDING
+The source project now includes a TagsProvider implementation and local TSV catalog.
+The build must pass on GitHub Actions before any APK is distributed.
