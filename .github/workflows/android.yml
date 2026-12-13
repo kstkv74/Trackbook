@@ -26,6 +26,20 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Prepare signing config
+        working-directory: DJ-Trackbook-Murglar-Plugin
+        run: |
+          keytool -genkeypair -v -keystore keystore.jks -storepass trackbook-build -alias release -keypass trackbook-build -dname "CN=DJ Trackbook, OU=Build, O=Trackbook, L=Warsaw, C=PL" -keyalg RSA -keysize 2048 -validity 10000
+          printf 'sdk.dir=%s\nstoreFile=keystore.jks\nstorePassword=trackbook-build\nkeyAlias=release\nkeyPassword=trackbook-build\n' "$ANDROID_SDK_ROOT" > local.properties
+
+      - name: Diagnose Murglar JitPack artifacts
+        run: |
+          echo "=== JitPack build log ==="
+          curl -L --max-time 120 -sS "https://jitpack.io/com/github/badmannersteam/murglar-plugins/7.1/build.log" || true
+          echo
+          echo "=== Android plugin POM ==="
+          curl -L --max-time 120 -sS -w "\\nHTTP %{http_code}\\n" "https://jitpack.io/com/github/badmannersteam/murglar-plugins/android-plugin-gradle-plugin/7.1/android-plugin-gradle-plugin-7.1.pom" || true
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
