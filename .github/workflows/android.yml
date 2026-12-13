@@ -37,8 +37,14 @@ jobs:
           echo "=== JitPack build log ==="
           curl -L --max-time 120 -sS "https://jitpack.io/com/github/badmannersteam/murglar-plugins/7.1/build.log" || true
           echo
-          echo "=== Android plugin POM ==="
-          curl -L --max-time 120 -sS -w "\\nHTTP %{http_code}\\n" "https://jitpack.io/com/github/badmannersteam/murglar-plugins/android-plugin-gradle-plugin/7.1/android-plugin-gradle-plugin-7.1.pom" || true
+          for version in 6.1 7.1 9.0; do
+            echo "=== Android plugin POM $version ==="
+            curl -L --max-time 120 -sS -w "\\nHTTP %{http_code}\\n" "https://jitpack.io/com/github/badmannersteam/murglar-plugins/android-plugin-gradle-plugin/$version/android-plugin-gradle-plugin-$version.pom" || true
+            echo "=== Core plugin POM $version ==="
+            curl -L --max-time 120 -sS -w "\\nHTTP %{http_code}\\n" "https://jitpack.io/com/github/badmannersteam/murglar-plugins/core-plugin-gradle-plugin/$version/core-plugin-gradle-plugin-$version.pom" || true
+          done
+          echo "=== JitPack API status 7.1 ==="
+          curl -L --max-time 120 -sS "https://jitpack.io/api/builds/com.github.badmannersteam/murglar-plugins/7.1" || true
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
