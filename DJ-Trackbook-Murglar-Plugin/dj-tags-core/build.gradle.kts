@@ -1,5 +1,5 @@
 plugins {
-    id("murglar-gradle-plugin-core") version "7.1"
+    id("murglar-gradle-plugin-core") version "9.0"
 }
 
 murglarPlugin {
