@@ -49,7 +49,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14.3'
+          gradle-version: '9.4.1'
 
       - name: Build Murglar plugin
         working-directory: DJ-Trackbook-Murglar-Plugin
