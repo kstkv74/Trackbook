@@ -17,10 +17,7 @@ pluginManagement {
     }
 }
 
-// Include the complete official Murglar build as a composite so its Android runtime
-// library (android-plugin-base) is resolved from source instead of an unavailable JitPack artifact.
-includeBuild("../murglar-plugins")
-
+// Murglar android-plugin-base is published to mavenLocal by the CI build.
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
     repositories {
