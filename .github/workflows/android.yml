@@ -54,6 +54,17 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
+      - name: Inspect official Murglar modules
+        run: |
+          echo "=== settings and build files ==="
+          find murglar-plugins -maxdepth 4 \( -name 'settings.gradle*' -o -name 'build.gradle*' \) -print | sort
+          echo "=== android-plugin-base files ==="
+          find murglar-plugins -path '*android-plugin-base*' -type f | sort
+          echo "=== module build scripts ==="
+          find murglar-plugins -path '*android-plugin-base*' \( -name 'build.gradle*' -o -name 'settings.gradle*' \) -type f -print -exec sed -n '1,240p' {} \;
+          echo "=== composite project list ==="
+          gradle --no-daemon -p DJ-Trackbook-Murglar-Plugin projects --stacktrace
+
       - name: Build Murglar plugin
         working-directory: DJ-Trackbook-Murglar-Plugin
         run: gradle --no-daemon clean build
