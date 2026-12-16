@@ -54,6 +54,9 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
+      - name: Prepare API dependency
+        run: gradle --no-daemon -p murglar-plugins :android-plugin-base:publishToMavenLocal
+
       - name: Inspect official Murglar modules
         run: |
           echo "=== settings and build files ==="
