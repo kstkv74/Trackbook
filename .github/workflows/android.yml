@@ -17,6 +17,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Fetch official Murglar API 7.1 build
+        run: git clone --depth 1 --branch 7.1 https://github.com/badmannersteam/murglar-plugins.git "$GITHUB_WORKSPACE/murglar-plugins"
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -49,7 +52,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.4.1'
+          gradle-version: '8.14.3'
 
       - name: Build Murglar plugin
         working-directory: DJ-Trackbook-Murglar-Plugin
