@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("../murglar-plugins")
     repositories {
         maven { url = java.net.URI.create("https://maven-central.storage-download.googleapis.com/maven2/") }
         gradlePluginPortal()
