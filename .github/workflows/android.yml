@@ -67,13 +67,13 @@ jobs:
 
       - name: Build Murglar plugin
         working-directory: DJ-Trackbook-Murglar-Plugin
-        run: gradle --no-daemon clean build
+        run: gradle --no-daemon clean :dj-tags-android:assembleRelease :dj-tags-core:build
 
       - name: Upload APK and core JAR
         uses: actions/upload-artifact@v4
         with:
           name: dj-trackbook-build
           path: |
-            DJ-Trackbook-Murglar-Plugin/dj-tags-android/build/outputs/apk/**/*.apk
+            DJ-Trackbook-Murglar-Plugin/dj-tags-android/build/outputs/apk/release/*.apk
             DJ-Trackbook-Murglar-Plugin/dj-tags-core/build/libs/*.jar
           if-no-files-found: error
